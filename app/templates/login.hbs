@@ -1,0 +1,14 @@
+<div class="d-flex align-items-center justify-content-center vh-100 bg-primary-subtle">
+    <div id="login" class="bg-light shadow p-3 rounded">
+        <h4 class="text-center">Login!!</h4>
+        <div class="border border-2 py-4 px-4 border-light rounded">
+            <form class="form" {{on "submit" this.handleLogin}}>
+
+                <Input @type="text" class="form-control mb-3" id="username" @value={{this.username}} @placeholder="Username"/>
+
+                <Input @type="password" class="form-control" id="password" @value={{this.password}} @placeholder="Password"/>
+                <button class="btn btn-primary mt-3 w-100" id="loginbutton" type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+<table class="container-sm text-center rounded mb-5">
+  <thead>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+  </thead>
+  <tbody>
+    {{#each @employees as |emp index|}}
+    <tr>
+      <td>{{emp.name}}
+        <div  class="text-primary viewdetail nav-link" data-bs-toggle="modal"
+          data-bs-target="#empModal{{index}}">
+          View Details
+        </div>
+      </td>
+      <td>{{emp.email}}</td>
+      <td>{{emp.phone}}</td>
+
+      <div class="modal fade border border-0 vh-100 h-100 w-100" id="empModal{{index}}" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered border border-0" aria-label="Employee Card View Dialogs">
+          <div class="modal-content bg-transparent border border-0">
+            <div class="card empcard">
+              <div class="card-header fw-bold fs-5 text-center bg-danger border border-light" style="font-size: 24px;">{{emp.name}}
+                <div class="btn btn-close bg-light p-2 viewdetail rounded" data-bs-dismiss="modal"></div>
+              </div>
+              <div class="card-body border border-light">
+                <div class="rounded-circle py-1 px-1 d-inline-block  text-dark fw-bold fs-4" style="font-size: 24px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="100px" viewBox="0 -960 960 960" width="100px"
+                    fill="#EA3323">
+                    <path
+                      d="M222-255q63-44 125-67.5T480-346q71 0 133.5 23.5T739-255q44-54 62.5-109T820-480q0-145-97.5-242.5T480-820q-145 0-242.5 97.5T140-480q0 61 19 116t63 109Zm257.81-195q-57.81 0-97.31-39.69-39.5-39.68-39.5-97.5 0-57.81 39.69-97.31 39.68-39.5 97.5-39.5 57.81 0 97.31 39.69 39.5 39.68 39.5 97.5 0 57.81-39.69 97.31-39.68 39.5-97.5 39.5Zm.66 370Q398-80 325-111.5t-127.5-86q-54.5-54.5-86-127.27Q80-397.53 80-480.27 80-563 111.5-635.5q31.5-72.5 86-127t127.27-86q72.76-31.5 155.5-31.5 82.73 0 155.23 31.5 72.5 31.5 127 86t86 127.03q31.5 72.53 31.5 155T848.5-325q-31.5 73-86 127.5t-127.03 86Q562.94-80 480.47-80Zm-.47-60q55 0 107.5-16T691-212q-51-36-104-55t-107-19q-54 0-107 19t-104 55q51 40 103.5 56T480-140Zm0-370q34 0 55.5-21.5T557-587q0-34-21.5-55.5T480-664q-34 0-55.5 21.5T403-587q0 34 21.5 55.5T480-510Zm0-77Zm0 374Z" />
+                  </svg>
+                </div>
+                <br><br>
+                <div class="text-start mx-5">
+                  <span class="fw-bold">Email : </span> {{emp.email}} <br>
+                  <span class="fw-bold">Age : </span> {{emp.age}}<br>
+                  <span class="fw-bold">Phone Number : </span> {{emp.phone}}<br>
+                  <span class="fw-bold">Address : </span> {{emp.address}}<br>
+                  <span class="fw-bold">Hobby: </span> {{emp.hobby}}
+                </div>
+              </div>
+              <div class="card-footer border border-light">
+                <svg class="me-4" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                  fill="#EA3323">
+                  <path
+                    d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z" />
+                </svg>
+                <svg class="me-4" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                  fill="#EA3323">
+                  <path
+                    d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z" />
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                  fill="#EA3323">
+                  <path
+                    d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h480q33 0 56.5 23.5T720-720v180l160-160v440L720-420v180q0 33-23.5 56.5T640-160H160Zm0-80h480v-480H160v480Zm0 0v-480 480Z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
